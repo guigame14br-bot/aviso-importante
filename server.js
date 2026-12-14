@@ -1,22 +1,26 @@
 const http = require("http");
-const notifier = require("node-notifier");
+const { WebSocketServer } = require("ws");
 
 const servidor = http.createServer((req, res) => {
-
     if (req.url === "/fatura") {
+        console.log("Nova visualização registrada!");
 
-        console.log("Alguém acessou seu link!");
-
-        notifier.notify({
-            title: "Novo acesso!",
-            message: "Alguém acessou seu link."
+        wss.clients.forEach((cliente) => {
+            if (cliente.readyState === 1) {
+                cliente.send(JSON.stringify({
+                    tipo: "visualizacao"
+                }));
+            }
         });
 
         res.writeHead(200, {
-            "Content-Type": "text/plain; charset=utf-8"
+            "Content-Type": "text/html; charset=utf-8"
         });
 
-        res.end("Acesso registrado com sucesso!");
+        res.end(`
+            <h1>Aviso importante</h1>
+            <p>Esta página registra contagens anônimas de visualizações.</p>
+        `);
         return;
     }
 
@@ -27,7 +31,8 @@ const servidor = http.createServer((req, res) => {
     res.end("Servidor funcionando!");
 });
 
-servidor.listen(3000, () => {
+const wss = new WebSocketServer({ server: servidor });
+
+servidor.listen(process.env.PORT || 3000, "0.0.0.0", () => {
     console.log("Servidor iniciado!");
-    console.log("http://localhost:3000");
 });

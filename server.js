@@ -18,8 +18,17 @@ const servidor = http.createServer((req, res) => {
         });
 
         res.end(`
-            <h1>Aviso importante</h1>
-            <p>Esta página registra contagens anônimas de visualizações.</p>
+            <!DOCTYPE html>
+            <html lang="pt-BR">
+            <head>
+                <meta charset="UTF-8">
+                <title>Aviso importante</title>
+            </head>
+            <body>
+                <h1>Aviso importante</h1>
+                <p>Esta página registra contagens anônimas de visualizações.</p>
+            </body>
+            </html>
         `);
         return;
     }
